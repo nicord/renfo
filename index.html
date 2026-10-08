@@ -79,6 +79,14 @@ body.resting #play { background: #4a9db8; border-color: #4a9db8; }
 #close { margin-top: 18px; width: 100%; } #topclose { margin-bottom: 16px; width: 100%; }
 .hint { font-size: .78em; color: #6a6a72; text-align: center; margin-top: 9px; line-height: 1.5; }
 code { font-size: .92em; color: #c8c8d0; }
+#gate { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(10,10,13,.88); }
+#gate.open { display: flex; }
+#gatebox { width: 100%; max-width: 24em; background: #1c1c22; border: 1px solid #3a3a40; border-radius: 14px; padding: 22px 20px 18px; text-align: center; }
+#gatebox h2 { margin: 0 0 10px; font-size: 1.15em; }
+#gatebox p { margin: 0 0 18px; font-size: .92em; line-height: 1.5; color: #c8c8d0; }
+#gatebox .row { margin: 0; }
+#gatebox .row button { padding: 14px 8px; }
+#gateok { background: #e07a3f; border-color: #e07a3f; color: #17130f; flex: 2; }
 </style>
 </head>
 <body>
@@ -111,6 +119,14 @@ code { font-size: .92em; color: #c8c8d0; }
   <button id="show">☰</button>
 </div>
 <div class="hint">Lance aussi <strong>Musculation → Libre</strong> sur la montre, pour l'enregistrement.</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gatetitle">
+  <div id="gatebox">
+    <h2 id="gatetitle"></h2>
+    <p id="gatetext"></p>
+    <div class="row"><button id="gateno"></button><button id="gateok"></button></div>
+  </div>
+</div>
 
 <div id="list">
   <button id="topclose">Fermer</button>
@@ -328,6 +344,7 @@ function buildProgram(str) {
 }
 
 // ═════════ Lecteur ═════════
+let endShown = false;
 let P = [], prog = "", i = 0, left = 0, running = false, tick = null, wake = null, ctx = null, CUM = [];
 
 function beep(freq, dur, vol) {
@@ -386,7 +403,7 @@ function drawList() {
 
 function setProgram(str, label) {
   P = buildProgram(str); prog = str;
-  i = 0; left = P[0].d; running = false; clearInterval(tick); cumulate();
+  i = 0; left = P[0].d; running = false; endShown = false; clearInterval(tick); cumulate();
   $("title").textContent = "💪 Renfo" + (label ? " — " + label : "");
   $("subtitle").textContent = "~" + Math.round(total() / 60) + " min · " + P.filter(s => !s.rest).length + " étapes";
   $("prog").value = str;
@@ -401,9 +418,11 @@ function render() {
     document.body.className = "done";
     $("phase").textContent = "Terminé"; $("name").textContent = "Séance bouclée 💪"; $("detail").textContent = "";
     $("timer").textContent = Math.round(total() / 60) + " min"; $("next").textContent = "";
-    $("cue").innerHTML = "Sauvegarde l'activité <strong>Musculation</strong> sur la montre.";
+    $("cue").innerHTML = "Arrête et sauvegarde l'activité <strong>Musculation</strong> sur la montre.";
     $("fill").style.width = "100%"; $("play").textContent = "Recommencer";
-    running = false; clearInterval(tick); beep(880, .5, .25); return;
+    running = false; clearInterval(tick); beep(880, .5, .25);
+    if (!endShown) { endShown = true; openGate("end"); }
+    return;
   }
   const s = P[i];
   document.body.className = s.rest ? "resting" : "";
@@ -428,14 +447,39 @@ function step() {
   render();
 }
 
+// ═════════ Fenêtres de confirmation (montre) ═════════
+function openGate(kind) {
+  const start = kind === "start";
+  $("gatetitle").textContent = start ? "Montre démarrée ?" : "Séance terminée 💪";
+  $("gatetext").innerHTML = start
+    ? "Lance <strong>Musculation → Libre</strong> sur ta montre avant de commencer, pour que la séance soit enregistrée."
+    : "Termine l'activité sur ta montre : <strong>Stop → Sauvegarder</strong>.";
+  $("gateno").textContent = start ? "Pas encore" : "Plus tard";
+  $("gateok").textContent = start ? "Oui, c'est lancé" : "Activité sauvegardée";
+  $("gate").dataset.kind = kind;
+  $("gate").classList.add("open");
+}
+function closeGate() { $("gate").classList.remove("open"); }
+$("gateno").onclick = closeGate;
+$("gateok").onclick = () => {
+  const kind = $("gate").dataset.kind;
+  closeGate();
+  if (kind === "start") toggle();
+  else $("cue").innerHTML = "Activité sauvegardée sur la montre. Bien joué.";
+};
+
 $("play").onclick = () => {
-  if (i >= P.length) { i = 0; left = P[0].d; running = false; }
+  if (i >= P.length) { i = 0; left = P[0].d; running = false; endShown = false; render(); }
+  if (!running && i === 0 && left === P[0].d) { openGate("start"); return; }
+  toggle();
+};
+function toggle() {
   if (!ctx) beep(660, .05, .05);
   running = !running;
   if (running) { lock(); tick = setInterval(step, 1000); }
   else { clearInterval(tick); if (wake) { wake.release(); wake = null; } }
   render();
-};
+}
 $("skip").onclick = () => { if (i < P.length) { i++; left = i < P.length ? P[i].d : 0; render(); } };
 $("prev").onclick = () => { if (left < P[i].d - 2) left = P[i].d; else if (i > 0) { i--; left = P[i].d; } render(); };
 $("show").onclick = () => { $("list").scrollTop = 0; $("list").classList.add("open"); };

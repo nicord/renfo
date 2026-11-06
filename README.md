@@ -48,7 +48,7 @@ Règles :
 | `@echauf` | Échauffement complet | `hip,swing-ap,swing-lat,knees,r30` |
 | `@echauf-court` | Échauffement court | `hip:90,swing-ap:45,swing-lat:45,r20` |
 | `@reprise` | Reprise · poids de corps (léger) | `@echauf,[bridge,abd,clam,sldl,r60]x2,[plank]x2,[sp-knees:25]x2` |
-| `@maintenance` | Maintenance · élastique | `@echauf-court,[bridge-band,monster,abd-band,clam,sldl,r60]x2,[plank:45]x2,[sp-feet]x2` |
+| `@maintenance` | Maintenance · élastique | `@echauf-court,[bridge-band,monster,abd-band,clam,sldl-w,r60]x2,[plank:45]x2,[sp-feet]x2` |
 | `@entretien` | Entretien court (1 tour) | `@echauf-court,bridge-band,abd,clam,sldl,r45,abd:40,clam:40,r30,plank:45,sp-any` |
 | `@sans-materiel` | Sans matériel (voyage) | `@echauf-court,[bridge-sl:55,step-up,abd,clam,sldl,r60]x2,[plank:45]x2,[sp-any]x2` |
 

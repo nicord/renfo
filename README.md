@@ -73,7 +73,7 @@ Durée et repos en secondes. « Côtés » : l'exercice est dédoublé droite / 
 | `clam` | Coquille (clamshell) | Bloc | 40 | 20 | oui | série longue + 10 s de maintien |
 | `bal` | Équilibre unipodal | Bloc | 40 | 0 | oui | 40 s par pied |
 | `sldl` | Single leg deadlift (soulevé de terre unijambiste) | Bloc | 45 | 20 | oui | 8 reps lentes, sans poids |
-| `sldl-w` | Single leg deadlift chargé (un seul altère) | Bloc | 55 | 25 | oui | 8 reps, 5 kg côté opposé, 3 s de descente |
+| `sldl-w` | Single leg deadlift chargé (un seul altère) | Bloc | 55 | 25 | oui | 8 reps, 10 kg côté opposé, 3 s de descente |
 | `step-up` | Montée de marche lente | Bloc | 70 | 25 | | 8 par jambe, 2 s haut / 3 s bas |
 | `plank` | Planche ventrale | Gainage | 30 | 30 | | |
 | `sp-knees` | Planche latérale sur les genoux | Gainage | 25 | 20 | oui | |

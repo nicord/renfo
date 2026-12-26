@@ -10,7 +10,7 @@ Le programme de la séance est décrit dans l'URL, après le `#` :
 
 ```
 https://nicord.github.io/renfo/#@reprise
-https://nicord.github.io/renfo/#@echauf-court,[bridge-band,abd,clam,r60]x2,plank:45
+https://nicord.github.io/renfo/#@echauf-court,[bridge-band,abd,r60]x2,plank:45
 https://nicord.github.io/renfo/#bridge,abd:30,r45,~Marche~60
 ```
 
@@ -47,10 +47,10 @@ Règles :
 |---|---|---|
 | `@echauf` | Échauffement complet | `hip,swing-ap,swing-lat,knees,r30` |
 | `@echauf-court` | Échauffement court | `hip:90,swing-ap:45,swing-lat:45,r20` |
-| `@reprise` | Reprise · poids de corps (léger) | `@echauf,[bridge,abd,clam,sldl,r60]x2,[plank]x2,[sp-knees:25]x2` |
-| `@maintenance` | Maintenance · élastique | `@echauf-court,[bridge-band,monster,abd-band,clam,sldl-w,r60]x2,[plank:45]x2,[sp-feet]x2` |
-| `@entretien` | Entretien court (1 tour) | `@echauf-court,bridge-band,abd,clam,sldl,r45,abd:40,clam:40,r30,plank:45,sp-any` |
-| `@sans-materiel` | Sans matériel (voyage) | `@echauf-court,[bridge-sl:55,step-up,abd,clam,sldl,r60]x2,[plank:45]x2,[sp-any]x2` |
+| `@reprise` | Reprise · poids de corps (léger) | `@echauf,[bridge,abd,sldl,r60]x2,[plank]x2,[sp-knees:25]x2` |
+| `@maintenance` | Maintenance · élastique | `@echauf-court,[bridge-band,abd-band,sldl-w,r60]x2,[plank:45]x2,[sp-feet]x2` |
+| `@entretien` | Entretien court (1 tour) | `@echauf-court,bridge-band,abd,sldl,r45,abd:40,r30,plank:45,sp-any` |
+| `@sans-materiel` | Sans matériel (voyage) | `@echauf-court,[bridge-sl:55,step-up,abd,sldl,r60]x2,[plank:45]x2,[sp-any]x2` |
 
 Sans `#`, `@reprise` s'ouvre par défaut. Une séance type se modifie en la recopiant dans l'éditeur (☰) puis en changeant ce qu'on veut ; le lien copié contient alors le programme complet.
 
@@ -69,7 +69,7 @@ Durée et repos en secondes. « Côtés » : l'exercice est dédoublé droite / 
 | `bridge-sl` | Pont fessier unijambiste | Bloc | 55 | 20 | oui | 10 reps par jambe, 2-3-2 |
 | `monster` | Monster walk latéral | Bloc | 40 | 25 | | 8 pas aller / 8 retour |
 | `abd` | Abduction couchée sur le côté (dos au mur) | Bloc | 40 | 20 | oui | 12 reps lentes (ou série longue + 10 s de maintien) |
-| `abd-band` | Abduction couchée avec élastique | Bloc | 40 | 20 | oui | 12 reps + 10 s de maintien |
+| `abd-band` | Abduction couchée avec élastique | Bloc | 60 | 20 | oui | 12-13 reps, 3 s en haut à chaque rep |
 | `clam` | Coquille (clamshell) | Bloc | 40 | 20 | oui | série longue + 10 s de maintien |
 | `bal` | Équilibre unipodal | Bloc | 40 | 0 | oui | 40 s par pied |
 | `sldl` | Single leg deadlift (soulevé de terre unijambiste) | Bloc | 45 | 20 | oui | 8 reps lentes, sans poids |
@@ -77,7 +77,7 @@ Durée et repos en secondes. « Côtés » : l'exercice est dédoublé droite / 
 | `step-up` | Montée de marche lente | Bloc | 70 | 25 | | 8 par jambe, 2 s haut / 3 s bas |
 | `plank` | Planche ventrale | Gainage | 30 | 30 | | |
 | `sp-knees` | Planche latérale sur les genoux | Gainage | 25 | 20 | oui | |
-| `sp-feet` | Planche latérale sur les pieds | Gainage | 30 | 20 | oui | |
+| `sp-feet` | Planche latérale sur les pieds | Gainage | 30 | 20 | oui | jambe du dessus levée (~30 cm) |
 | `sp-any` | Planche latérale (genoux ou pieds) | Gainage | 30 | 20 | oui | |
 
 Chaque exercice a une fiche : mise en place, exécution, erreurs à éviter, ce qu'il vise.
